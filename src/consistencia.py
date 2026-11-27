@@ -29,6 +29,7 @@ try:
                 texto = extraer_texto(respuesta)    
                 datos_formateados = parsear_respuesta_json(texto, prompt["claves_esperadas"])
                 exitos += 1
+                print("Respuesta exitosa:", datos_formateados)
             except (ValueError, RuntimeError, KeyError) as e:
                 print(f"intento {intento + 1} para prompt '{prompt['nombre']}' falló: {e}")
                 # Si el servidor está saturado (503) o hay límite de cuota (429), esperamos un poco más
