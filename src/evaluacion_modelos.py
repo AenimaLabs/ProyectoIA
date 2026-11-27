@@ -1,7 +1,7 @@
 import consumir_gemini
 import time
 
-def evaluar_modelo(nombre_modelo, pregunta, precio_entrada, precio_salida, repeticiones=4):
+def evaluar_modelo(nombre_modelo, pregunta, precio_entrada, precio_salida, system_instructions=consumir_gemini.SYSTEM_INSTRUCTIONS_PEDAGOGICO, repeticiones=4):
 
     """
     ejecuta 'repeticiones' veces la misma petición para un modelo específico.
@@ -20,7 +20,7 @@ def evaluar_modelo(nombre_modelo, pregunta, precio_entrada, precio_salida, repet
         print(f"\n---Intento {i} de {repeticiones} ({nombre_modelo}):---")
 
         # 1. armar petición (puedes pasar el modelo si tu función lo requiere)
-        url, body = consumir_gemini.crear_solicitud(pregunta, nombre_modelo)
+        url, body = consumir_gemini.armar_peticion(pregunta, nombre_modelo,system_instructions)
 
 
         # 2. medir latencia
@@ -32,7 +32,7 @@ def evaluar_modelo(nombre_modelo, pregunta, precio_entrada, precio_salida, repet
         latencias.append(latencia)
 
         # 3. calcular costo
-        costo = consumir_gemini.calcular_costos(datos, precio_entrada, precio_salida)
+        costo = consumir_gemini.calcular_costo(datos, precio_entrada, precio_salida)
         costos.append(costo)
 
         # 4. imprimir resultados

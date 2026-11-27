@@ -1,10 +1,10 @@
 {
   "clasificar_estado_entrega": {
-    "exitos": 1,
+    "exitos": 3,
     "intentos": 3
   },
   "extraer_hallazgos_tecnicos": {
-    "exitos": 1,
+    "exitos": 2,
     "intentos": 3
   },
   "generar_feedback_socratico": {
