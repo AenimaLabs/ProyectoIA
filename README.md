@@ -115,7 +115,7 @@ Lo importante: el programa termina sin un `Traceback` y la última línea es un 
 
 ## Registro del ensayo de instalación limpia
 
-- Fecha: 2026-11-27
+- Fecha: 27-11-2026
 - Entorno: carpeta nueva en mi equipo
 - Encontrado: "sin hallazgos"
 - Corregido: sin nuevas correcciones
