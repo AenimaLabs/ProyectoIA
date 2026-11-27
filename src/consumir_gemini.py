@@ -193,11 +193,11 @@ def parsear_respuesta_json(texto_respuesta, claves_requeridas=None):
 
     return datos
 
-try:
-   
-    print(obtener_dato_de_prueba("Dame una frase motivacional para empezar el día"))
-except (ValueError, RuntimeError) as e:
-    print(f"Error: {e}")
+if __name__ == "__main__":
+    try:
+        print(obtener_dato_de_prueba("Dame una frase motivacional para empezar el día"))
+    except (ValueError, RuntimeError) as e:
+        print(f"Error al obtener el dato de prueba: {e}")
 
 
 
