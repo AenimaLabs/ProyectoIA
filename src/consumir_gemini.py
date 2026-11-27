@@ -12,7 +12,7 @@ import re
 load_dotenv()
 
 # MODELO = "gemini-flash-latest"
-modelo = "gemini-3.1-flash-lite"
+MODELO = "gemini-3.1-flash-lite"  # Modelo de ejemplo, puedes cambiarlo según tus necesidades
 URL_BASE = f"https://generativelanguage.googleapis.com/v1beta/models/"
 API_KEY = os.getenv("GEMINI_API_KEY")
 
@@ -24,8 +24,10 @@ SYSTEM_INSTRUCTIONS_PEDAGOGICO = (
 )
 
 
+
+
 #función para crear la solicitud
-def crear_solicitud(pregunta, modelo, system_instructions, response_schema=None):
+def armar_peticion(pregunta, modelo, system_instructions, response_schema=None):
     if not pregunta or not pregunta.strip():
         raise ValueError("La pregunta no puede estar vacía.")
 
@@ -87,7 +89,7 @@ def enviar_peticion(url, body):
 
 #función procesa y extrae la respuesta
 #añadir manejo de errores para la respuesta
-def procesar_respuesta(datos): #Gemini
+def extraer_texto(datos): #Gemini
     """Procesa la respuesta de la API de Gemini y extrae el texto generado."""
 
     try:
@@ -116,7 +118,7 @@ def obtener_dato_de_prueba(pregunta):
 
     system_instructions = SYSTEM_INSTRUCTIONS_PEDAGOGICO
     
-    url, body = crear_solicitud(pregunta, modelo, system_instructions, response_schema)
+    url, body = armar_peticion(pregunta, MODELO, system_instructions, response_schema)
 
     #contador de tiempo para medir la duración de la solicitud
     inicio = time.perf_counter()
@@ -124,20 +126,21 @@ def obtener_dato_de_prueba(pregunta):
     fin = time.perf_counter()
 
     latencia = fin - inicio
-    print(f"Modelo utilizado: {modelo}")
+    print(f"Modelo utilizado: {MODELO}")
     print(f"Tiempo de respuesta (latencia): {latencia:.2f} segundos")
 
-    costo = calcular_costos(datos, 0.00000075, 0.00000375)  # Ejemplo de precios por token
+    costo = calcular_costo(datos, 0.00000075, 0.00000375)  # Ejemplo de precios por token
     print(f"Costo estimado de la solicitud: ${costo:.6f} USD")
 
-    texto = procesar_respuesta(datos)
+    texto = extraer_texto(datos)
     datos_formateados = parsear_respuesta_json(texto,  claves_requeridas=["categoria", "confianza"])
     
     return datos_formateados
 
 #funcion calcular costos
 #def calcular_costos(datps:dict, precio_entrada:float, precio_salida:float)
-def calcular_costos(datos, precio_entrada, precio_salida):
+
+def calcular_costo(datos, precio_entrada, precio_salida):
     """Calcula el costo monetario total según los metadatos de tokens utilizados"""
     uso = datos.get("usageMetadata", {})
 
