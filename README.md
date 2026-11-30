@@ -1,10 +1,40 @@
-# ProyectoIA — Asistente pedagógico de programación con Gemini
+# ProyectoIA — Motor de Auditoría y Feedback Pedagógico para Bootcamps de Programación
 
 Proyecto de la Especialización en Desarrollo con IA Generativa (Accenture).
 
-Miniaplicación en Python que usa la API de Gemini para dar retroalimentación formativa sobre código de estudiantes. En lugar de entregar la solución, el modelo formula preguntas guía para que la persona descubra sus propios errores y casos borde.
+## Problema de negocio
 
-Qué hace, en concreto:
+**A quién ayuda:** a coordinadores técnicos y relatores de bootcamps de programación, que hoy dedican mucho tiempo a corregir y diagnosticar los proyectos de sus estudiantes.
+
+**Qué resuelve:** detecta errores conceptuales en el código entregado y genera retroalimentación formativa personalizada, cruzando el avance individual de cada estudiante con las pautas de evaluación del curso. En lugar de entregar la solución, el modelo formula preguntas guía para que la persona descubra sus propios errores y casos borde.
+
+**Con qué información cuenta:**
+
+- El código fuente entregado por los estudiantes.
+- Las rúbricas técnicas del curso, en formato documental.
+- Una base de datos relacional con el historial académico.
+
+## Estado actual y hoja de ruta por Gates
+
+El proyecto se construye por capas: lo que se entrega en cada Gate es la base del siguiente, no se descarta ni se reescribe.
+
+| Gate | Foco | Estado |
+|---|---|---|
+| **1. Habilitación técnica** | Motor transaccional y estructura de datos: cliente de la API de IA, API en Python, endpoints de ingesta de código, persistencia relacional del historial académico, lectura local de rúbricas | En curso. Hecho: cliente de Gemini, respuestas JSON validadas, medición de latencia y costo, prueba de consistencia. Pendiente: API de ingesta, persistencia relacional, lectura de rúbricas |
+| **2. Integración y orquestación** | Pipeline analítico y de IA (RAG / embeddings sobre las rúbricas) para que el servicio procese, entienda y genere el diagnóstico pedagógico contextualizado | Planificado |
+| **3. Integración profesional (Capstone)** | Flujo de punta a punta: interfaces (vistas de retroalimentación para el alumno y métricas para el relator), robustez operativa, pruebas y despliegue | Planificado |
+
+### Criterios críticos no compensables (hipótesis inicial)
+
+Condiciones que, si no se cumplen, hacen fallar la entrega aunque el resto esté bien resuelto:
+
+- **Gate 1:** el backend no se ejecuta localmente desde una instalación limpia de dependencias (`requirements.txt`), o el endpoint principal de recepción de código falla al persistir el registro en la base de datos relacional.
+- **Gate 2:** el pipeline de IA falla al procesar el código frente a la rúbrica (no genera respuesta, devuelve un JSON inválido o no aplica el cruce con las pautas), interrumpiendo la auditoría sin persistir el feedback.
+- **Gate 3:** el flujo de punta a punta falla ante el usuario final (al cargar el código desde la interfaz no se obtiene el diagnóstico), o el servicio no está desplegado y accesible con su documentación de ejecución.
+
+## Qué hace hoy el proyecto
+
+Miniaplicación en Python que usa la API de Gemini para dar retroalimentación formativa sobre código de estudiantes:
 
 - **Consume la API de Gemini** con `requests`: petición autenticada, `systemInstruction`, tiempo de espera y manejo de errores de conexión, cuota y respuesta.
 - **Devuelve respuestas estructuradas en JSON** mediante `response_schema`, y las valida (claves requeridas, JSON bien formado).
@@ -83,17 +113,17 @@ Lo importante: el programa termina sin un `Traceback` y la última línea es un 
 
 ## Estructura de carpetas
 
-- `src/` : todo el código fuente de tu proyecto va aquí.
+- `src/` : todo el código fuente del proyecto.
   - `consumir_gemini.py` : cliente de la API (petición, errores, costo, parseo de JSON).
   - `evaluacion_modelos.py` : comparación de modelos por latencia y costo.
   - `consistencia.py` : prueba de consistencia del banco de prompts.
   - `prompts/banco.py` : prompts, schemas de respuesta y claves esperadas.
   - `prompts/registro_resultados.json` : resultado de la última prueba de consistencia.
 - `docs/` : documentación técnica del proyecto (decisión de arquitectura, diagrama, evidencias).
-- `tests/` : pruebas de tu código (las vas a usar más adelante en el programa, cuando el proyecto lo requiera).
-- `requirements.txt` : dependencias de Python de tu proyecto, para que cualquier otra persona pueda reconstruir tu entorno con un solo comando.
-- `.env.example` : plantilla de las variables de entorno que tu proyecto necesita, sin valores reales. Tu archivo `.env` real (con tus credenciales) nunca se commitea.
-- `.gitignore` : le dice a Git qué archivos y carpetas ignorar (entre ellos, tu entorno virtual y tu archivo `.env`).
+- `tests/` : pruebas del código (se usarán más adelante en el programa, cuando el proyecto lo requiera).
+- `requirements.txt` : dependencias de Python del proyecto, para que cualquier otra persona pueda reconstruir el entorno con un solo comando.
+- `.env.example` : plantilla de las variables de entorno que el proyecto necesita, sin valores reales. El archivo `.env` real (con tus credenciales) nunca se commitea.
+- `.gitignore` : le dice a Git qué archivos y carpetas ignorar (entre ellos, el entorno virtual y el archivo `.env`).
 
 ## Problemas frecuentes
 
